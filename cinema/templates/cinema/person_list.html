@@ -1,0 +1,27 @@
+{% extends 'cinema/base.html' %}
+{% block title %}Актёры и режиссёры{% endblock %}
+{% block content %}
+<h2 class="section-title"><i class="bi bi-people"></i> Актёры и режиссёры</h2>
+<div class="mb-3 d-flex gap-2">
+  <a href="{% url 'person_list' %}" class="btn btn-sm {% if not role %}btn-primary{% else %}btn-outline-secondary{% endif %}">Все</a>
+  <a href="{% url 'person_list' %}?role=actor" class="btn btn-sm {% if role == 'actor' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Актёры</a>
+  <a href="{% url 'person_list' %}?role=director" class="btn btn-sm {% if role == 'director' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Режиссёры</a>
+  {% if user.is_staff %}<a href="{% url 'person_add' %}" class="btn btn-sm btn-outline-warning ms-auto"><i class="bi bi-plus"></i> Добавить</a>{% endif %}
+</div>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+  {% for person in persons %}
+  <div class="col">
+    <a href="{% url 'person_detail' person.pk %}" class="text-decoration-none">
+      <div class="card h-100 text-center">
+        {% if person.photo %}<img src="{{ person.photo.url }}" class="person-photo" alt="{{ person.name }}">
+        {% else %}<div class="no-poster" style="height:220px;font-size:3rem;"><i class="bi bi-person"></i></div>{% endif %}
+        <div class="card-body p-2">
+          <p class="fw-bold mb-0 text-white">{{ person.name }}</p>
+          <small class="text-muted">{{ person.get_role_display }}</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% empty %}<p class="text-muted">Персоны не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

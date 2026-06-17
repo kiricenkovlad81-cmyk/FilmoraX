@@ -1,0 +1,228 @@
+{% extends 'cinema/base.html' %}
+{% load cinema_extras %}
+{% block title %}Смотрим вместе: {{ movie.title }} — FilmoraX{% endblock %}
+{% block extra_css %}
+<style>
+  #chatBox{height:340px;overflow-y:auto;padding:10px;background:#0d0d22;border-radius:10px;border:1px solid #2a2a4e;}
+  #chatBox .msg-bubble-me,#chatBox .msg-bubble-other{display:block;}
+  .room-code{font-size:1.6rem;font-weight:800;letter-spacing:5px;color:#fff;background:#000;border:1px dashed #e50914;border-radius:8px;padding:4px 14px;}
+  .sync-note{background:rgba(229,9,20,.12);border-left:3px solid #e50914;border-radius:6px;padding:8px 12px;font-size:.85rem;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h3 class="mb-0"><i class="bi bi-people-fill text-danger"></i> {{ room.name }}</h3>
+  <a href="{% url 'rooms' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-left"></i> Выйти</a>
+</div>
+
+<div class="row g-4">
+  <!-- Плеер -->
+  <div class="col-lg-8">
+    <div class="card p-2">
+      {% if movie.video_file %}
+      <video id="player" controls playsinline preload="metadata"
+             style="width:100%;border-radius:10px;background:#000;">
+        <source src="{{ movie.video_file.url }}">
+        Ваш браузер не воспроизводит это видео.
+      </video>
+      {% elif yt_id %}
+      <div class="ratio ratio-16x9" style="border-radius:10px;overflow:hidden;">
+        <div id="ytplayer"></div>
+      </div>
+      {% elif video_embed %}
+      <div class="ratio ratio-16x9" style="border-radius:10px;overflow:hidden;">
+        <iframe src="{{ video_embed }}" allowfullscreen></iframe>
+      </div>
+      <p class="text-muted small mt-2 mb-0">Для этого источника синхронизация недоступна — синхронно работают загруженные видеофайлы и YouTube.</p>
+      {% else %}
+      <p class="text-muted p-4 mb-0">У фильма нет видео.</p>
+      {% endif %}
+    </div>
+    <div class="sync-note mt-3">
+      <i class="bi bi-info-circle"></i> Любой участник может ставить на паузу и перематывать — это видят все.
+      Если видео не запускается само, нажмите <b>▶</b> у себя — синхронизация подхватится.
+    </div>
+  </div>
+
+  <!-- Боковая панель -->
+  <div class="col-lg-4">
+    <div class="card p-3 mb-3 text-center">
+      <p class="small text-muted mb-1">Код комнаты — отправьте друзьям</p>
+      <div class="room-code mb-2">{{ room.code }}</div>
+      <button id="copyBtn" class="btn btn-sm btn-outline-light"><i class="bi bi-link-45deg"></i> Копировать ссылку</button>
+    </div>
+
+    <div class="card p-3 mb-3">
+      <h6 class="mb-2"><i class="bi bi-people-fill text-danger"></i> Смотрят сейчас: <span id="memCount">1</span></h6>
+      <div id="memList"></div>
+    </div>
+
+    <div class="card p-3">
+      <h6 class="mb-2"><i class="bi bi-chat-dots text-danger"></i> Чат комнаты</h6>
+      <div id="chatBox">
+        {% for m in recent_messages %}
+          {% if m.user == request.user %}
+          <div class="msg-bubble-me">{{ m.text }}</div>
+          {% else %}
+          <div class="msg-bubble-other"><div class="small text-danger fw-bold mb-1">{{ m.user.username }}</div>{{ m.text }}</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <form id="chatForm" class="d-flex gap-2 mt-2">
+        <input id="chatInput" class="form-control" maxlength="1000" placeholder="Написать сообщение..." autocomplete="off">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i></button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const CSRF = "{{ csrf_token }}";
+const URLS = {
+  state:   "{% url 'room_state' room.code %}",
+  control: "{% url 'room_control' room.code %}",
+  chat:    "{% url 'room_chat' room.code %}",
+};
+let lastMsgId = {{ last_msg_id }};
+let applyingRemote = false;   // true, когда меняем плеер программно (чтобы не зациклиться)
+let suppressUntil = 0;        // не реагируем на собственное действие сразу после него
+
+function post(url, body){
+  return fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json', 'X-CSRFToken': CSRF},
+    body: JSON.stringify(body || {})
+  });
+}
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+/* ===== Единый интерфейс плеера ===== */
+let P = null;
+{% if movie.video_file %}
+(function(){
+  const v = document.getElementById('player');
+  P = {
+    ready: true,
+    time:  () => v.currentTime || 0,
+    seek:  (t) => { v.currentTime = t; },
+    play:  () => { const p = v.play(); if(p && p.catch) p.catch(()=>{}); },
+    pause: () => v.pause(),
+    paused:() => v.paused,
+  };
+  v.addEventListener('play',   () => { if(!applyingRemote) sendControl('play'); });
+  v.addEventListener('pause',  () => { if(!applyingRemote) sendControl('pause'); });
+  v.addEventListener('seeked', () => { if(!applyingRemote) sendControl('seek'); });
+})();
+{% elif yt_id %}
+let ytPlayer = null, ytReady = false;
+window.onYouTubeIframeAPIReady = function(){
+  ytPlayer = new YT.Player('ytplayer', {
+    host: 'https://www.youtube-nocookie.com',
+    videoId: "{{ yt_id }}",
+    playerVars: { rel:0, modestbranding:1, playsinline:1 },
+    events: {
+      'onReady': () => { ytReady = true; },
+      'onStateChange': (e) => {
+        if(applyingRemote) return;
+        if(e.data === YT.PlayerState.PLAYING)      sendControl('play');
+        else if(e.data === YT.PlayerState.PAUSED)  sendControl('pause');
+      }
+    }
+  });
+};
+P = {
+  get ready(){ return ytReady; },
+  time:  () => ytReady ? ytPlayer.getCurrentTime() : 0,
+  seek:  (t) => { if(ytReady) ytPlayer.seekTo(t, true); },
+  play:  () => { if(ytReady) ytPlayer.playVideo(); },
+  pause: () => { if(ytReady) ytPlayer.pauseVideo(); },
+  paused:() => ytReady ? (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) : true,
+};
+(function(){ const s = document.createElement('script'); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
+{% endif %}
+
+function sendControl(action){
+  if(!P) return;
+  suppressUntil = Date.now() + 1400;
+  post(URLS.control, { action: action, position: P.time() });
+}
+
+function applyState(s){
+  if(!P || !P.ready) return;
+  if(Date.now() < suppressUntil) return;
+  applyingRemote = true;
+  try{
+    if(Math.abs(P.time() - s.position) > 1.5){ P.seek(s.position); }
+    if(s.is_playing && P.paused()){ P.play(); }
+    else if(!s.is_playing && !P.paused()){ P.pause(); }
+  }catch(e){}
+  setTimeout(() => { applyingRemote = false; }, 450);
+}
+
+/* ===== Участники ===== */
+function renderMembers(members, count){
+  document.getElementById('memCount').textContent = count;
+  const box = document.getElementById('memList');
+  box.innerHTML = '';
+  members.forEach(m => {
+    const span = document.createElement('span');
+    span.className = 'badge ' + (m.host ? 'bg-danger' : 'bg-secondary') + ' me-1 mb-1';
+    span.innerHTML = '<i class="bi bi-person-fill"></i> ' + escapeHtml(m.name) + (m.host ? ' 👑' : '') + (m.me ? ' (вы)' : '');
+    box.appendChild(span);
+  });
+}
+
+/* ===== Чат ===== */
+function addMessage(m){
+  const box = document.getElementById('chatBox');
+  const div = document.createElement('div');
+  if(m.mine){
+    div.className = 'msg-bubble-me';
+    div.textContent = m.text;
+  } else {
+    div.className = 'msg-bubble-other';
+    div.innerHTML = '<div class="small text-danger fw-bold mb-1">' + escapeHtml(m.user) + '</div>' + escapeHtml(m.text);
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ===== Опрос сервера ===== */
+async function poll(){
+  try{
+    const r = await fetch(URLS.state + '?after=' + lastMsgId, {headers:{'X-Requested-With':'XMLHttpRequest'}});
+    if(!r.ok) return;
+    const s = await r.json();
+    renderMembers(s.members, s.member_count);
+    if(s.messages && s.messages.length){
+      s.messages.forEach(addMessage);
+      lastMsgId = s.messages[s.messages.length - 1].id;
+    }
+    applyState(s);
+  }catch(e){}
+}
+
+document.getElementById('chatForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  post(URLS.chat, { text: text }).then(() => poll());
+});
+
+document.getElementById('copyBtn').addEventListener('click', function(){
+  const btn = this;
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    btn.innerHTML = '<i class="bi bi-check2"></i> Скопировано';
+    setTimeout(() => { btn.innerHTML = '<i class="bi bi-link-45deg"></i> Копировать ссылку'; }, 1500);
+  });
+});
+
+(function(){ const b = document.getElementById('chatBox'); if(b) b.scrollTop = b.scrollHeight; })();
+setInterval(poll, 1500);
+poll();
+</script>
+{% endblock %}

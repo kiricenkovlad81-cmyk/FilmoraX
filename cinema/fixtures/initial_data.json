@@ -1,0 +1,873 @@
+[
+  {
+    "model": "cinema.genre",
+    "pk": 1,
+    "fields": {
+      "name": "Драма"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 2,
+    "fields": {
+      "name": "Комедия"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 3,
+    "fields": {
+      "name": "Триллер"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 4,
+    "fields": {
+      "name": "Фантастика"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 5,
+    "fields": {
+      "name": "Аниме"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 6,
+    "fields": {
+      "name": "Боевик"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 7,
+    "fields": {
+      "name": "Мелодрама"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 8,
+    "fields": {
+      "name": "Документальный"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 9,
+    "fields": {
+      "name": "Ужасы"
+    }
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 10,
+    "fields": {
+      "name": "Приключения"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Начало",
+      "content_type": "film",
+      "mood": "think",
+      "description": "Профессиональный вор крадёт корпоративные секреты через технологию совместного использования сна. Ему предлагают шанс на искупление, если он внедрит идею в подсознание.",
+      "release_year": 2010,
+      "rating": 8.8,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/YoHD9XEInc0",
+      "video_url": "https://youtu.be/YoHD9XEInc0",
+      "genres": [
+        3,
+        4
+      ],
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 2,
+    "fields": {
+      "title": "Зелёная книга",
+      "content_type": "film",
+      "mood": "happy",
+      "description": "Итало-американский вышибала становится водителем чернокожего пианиста во время тура по Югу США 1960-х. Их дружба меняет обоих.",
+      "release_year": 2018,
+      "rating": 8.2,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/QkZxoko_HC0",
+      "video_url": "https://youtu.be/QkZxoko_HC0",
+      "genres": [
+        1,
+        2
+      ],
+      "created_at": "2025-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 3,
+    "fields": {
+      "title": "Интерстеллар",
+      "content_type": "film",
+      "mood": "epic",
+      "description": "Группа исследователей отправляется через червоточину в космосе в поисках нового дома для человечества на фоне умирающей Земли.",
+      "release_year": 2014,
+      "rating": 8.6,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/zSWdZVtXT7E",
+      "video_url": "https://youtu.be/zSWdZVtXT7E",
+      "genres": [
+        1,
+        4
+      ],
+      "created_at": "2025-01-03T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 4,
+    "fields": {
+      "title": "Паразиты",
+      "content_type": "film",
+      "mood": "think",
+      "description": "Бедная семья хитростью устраивается работать к богатой семье, что приводит к неожиданным и шокирующим последствиям.",
+      "release_year": 2019,
+      "rating": 8.5,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/5xH0HfJHsaY",
+      "video_url": "https://youtu.be/5xH0HfJHsaY",
+      "genres": [
+        1,
+        3
+      ],
+      "created_at": "2025-01-04T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 5,
+    "fields": {
+      "title": "Унесённые призраками",
+      "content_type": "film",
+      "mood": "relax",
+      "description": "Десятилетняя Тихиро попадает в волшебный мир духов и должна работать в банях ведьмы Юбабы, чтобы спасти родителей.",
+      "release_year": 2001,
+      "rating": 8.6,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/ByXuk9QqQkk",
+      "video_url": "https://youtu.be/ByXuk9QqQkk",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-01-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 6,
+    "fields": {
+      "title": "Достучаться до небес",
+      "content_type": "film",
+      "mood": "sad",
+      "description": "Двое смертельно больных мужчин сбегают из больницы, угоняют машину и отправляются к морю, исполняя последние желания.",
+      "release_year": 1997,
+      "rating": 8.4,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/A8Tf5Hxl3VA",
+      "video_url": "https://youtu.be/A8Tf5Hxl3VA",
+      "genres": [
+        1,
+        2
+      ],
+      "created_at": "2025-01-06T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 7,
+    "fields": {
+      "title": "Безумный Макс: Дорога ярости",
+      "content_type": "film",
+      "mood": "excited",
+      "description": "В постапокалиптической пустыне Макс объединяется с воительницей Фуриосой, чтобы сбежать от тирана на бронированных машинах.",
+      "release_year": 2015,
+      "rating": 8.1,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/hEJnMQG9ev8",
+      "video_url": "https://youtu.be/hEJnMQG9ev8",
+      "genres": [
+        6,
+        4
+      ],
+      "created_at": "2025-01-07T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 8,
+    "fields": {
+      "title": "Ла-Ла Ленд",
+      "content_type": "film",
+      "mood": "romantic",
+      "description": "Джазовый пианист и начинающая актриса влюбляются друг в друга, преследуя свои мечты в Лос-Анджелесе.",
+      "release_year": 2016,
+      "rating": 8.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/0pdqf4P9MB8",
+      "video_url": "https://youtu.be/0pdqf4P9MB8",
+      "genres": [
+        7,
+        1
+      ],
+      "created_at": "2025-01-08T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 9,
+    "fields": {
+      "title": "Во все тяжкие",
+      "content_type": "series",
+      "mood": "excited",
+      "description": "Школьный учитель химии, узнав о смертельной болезни, начинает производить метамфетамин, чтобы обеспечить семью.",
+      "release_year": 2008,
+      "rating": 9.5,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/HhesaQXLuRY",
+      "video_url": "https://youtu.be/HhesaQXLuRY",
+      "genres": [
+        1,
+        3
+      ],
+      "created_at": "2025-01-09T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 10,
+    "fields": {
+      "title": "Очень странные дела",
+      "content_type": "series",
+      "mood": "scary",
+      "description": "В маленьком городке 80-х дети сталкиваются со сверхъестественными силами и секретными правительственными экспериментами.",
+      "release_year": 2016,
+      "rating": 8.7,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/b9EkMc79ZSU",
+      "video_url": "https://youtu.be/b9EkMc79ZSU",
+      "genres": [
+        3,
+        4,
+        9
+      ],
+      "created_at": "2025-01-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 11,
+    "fields": {
+      "title": "Друзья",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "Шестеро друзей живут, влюбляются и поддерживают друг друга в Нью-Йорке. Культовый ситком, любимый миллионами.",
+      "release_year": 1994,
+      "rating": 8.9,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/hDNNmeeJs1Q",
+      "video_url": "https://youtu.be/hDNNmeeJs1Q",
+      "genres": [
+        2,
+        7
+      ],
+      "created_at": "2025-01-11T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 12,
+    "fields": {
+      "title": "Атака титанов",
+      "content_type": "series",
+      "mood": "epic",
+      "description": "Человечество живёт за гигантскими стенами, защищаясь от титанов — огромных существ, пожирающих людей. Эпическое аниме.",
+      "release_year": 2013,
+      "rating": 9.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/MGRm4IzK1SQ",
+      "video_url": "https://youtu.be/MGRm4IzK1SQ",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-01-12T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 13,
+    "fields": {
+      "title": "Планета Земля II",
+      "content_type": "series",
+      "mood": "relax",
+      "description": "Документальный сериал BBC, показывающий удивительную дикую природу нашей планеты в потрясающем качестве.",
+      "release_year": 2016,
+      "rating": 9.4,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/c8aFcHFu8QM",
+      "video_url": "https://youtu.be/c8aFcHFu8QM",
+      "genres": [
+        8
+      ],
+      "created_at": "2025-01-13T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 14,
+    "fields": {
+      "title": "1+1 (Неприкасаемые)",
+      "content_type": "film",
+      "mood": "happy",
+      "description": "Парализованный аристократ нанимает в помощники молодого парня из бедного квартала. Их необычная дружба меняет жизни обоих.",
+      "release_year": 2011,
+      "rating": 8.8,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/34WIbmXkewU",
+      "video_url": "https://youtu.be/34WIbmXkewU",
+      "genres": [
+        1,
+        2
+      ],
+      "created_at": "2025-01-14T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 15,
+    "fields": {
+      "title": "Джокер",
+      "content_type": "film",
+      "mood": "think",
+      "description": "История становления одного из самых известных злодеев. Неудачливый комик постепенно погружается в безумие в жестоком обществе.",
+      "release_year": 2019,
+      "rating": 8.4,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/zAGVQLHvwOY",
+      "video_url": "https://youtu.be/zAGVQLHvwOY",
+      "genres": [
+        1,
+        3
+      ],
+      "created_at": "2025-01-15T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 16,
+    "fields": {
+      "title": "Игра престолов",
+      "content_type": "series",
+      "mood": "epic",
+      "description": "Девять знатных семейств борются за контроль над землями Вестероса, пока древний враг возвращается после тысячелетнего сна.",
+      "release_year": 2011,
+      "rating": 9.2,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/KPLWWIOCOOQ",
+      "video_url": "https://youtu.be/KPLWWIOCOOQ",
+      "genres": [
+        1,
+        6,
+        10
+      ],
+      "created_at": "2025-01-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 17,
+    "fields": {
+      "title": "Тёмный рыцарь",
+      "content_type": "film",
+      "mood": "excited",
+      "description": "Бэтмен противостоит Джокеру — анархисту, который хочет погрузить Готэм в хаос. Один из лучших фильмов о супергероях.",
+      "release_year": 2008,
+      "rating": 9.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/EXeTwQWrcwY",
+      "video_url": "https://youtu.be/EXeTwQWrcwY",
+      "genres": [
+        6,
+        3
+      ],
+      "created_at": "2025-01-17T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 18,
+    "fields": {
+      "title": "Форрест Гамп",
+      "content_type": "film",
+      "mood": "happy",
+      "description": "История доброго и простодушного человека, который оказывается участником ключевых событий американской истории.",
+      "release_year": 1994,
+      "rating": 8.8,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/bLvqoHBptjg",
+      "video_url": "https://youtu.be/bLvqoHBptjg",
+      "genres": [
+        1,
+        2
+      ],
+      "created_at": "2025-01-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 19,
+    "fields": {
+      "title": "Шерлок",
+      "content_type": "series",
+      "mood": "think",
+      "description": "Современная адаптация историй о Шерлоке Холмсе. Гениальный детектив раскрывает сложнейшие преступления в Лондоне XXI века.",
+      "release_year": 2010,
+      "rating": 9.1,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/xTtpwGYqUYQ",
+      "video_url": "https://youtu.be/xTtpwGYqUYQ",
+      "genres": [
+        3,
+        1
+      ],
+      "created_at": "2025-01-19T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 20,
+    "fields": {
+      "title": "Твоё имя",
+      "content_type": "film",
+      "mood": "romantic",
+      "description": "Юноша из Токио и девушка из провинции неожиданно начинают меняться телами во сне. Красивое аниме о судьбе.",
+      "release_year": 2016,
+      "rating": 8.5,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/xU47nhruN-Q",
+      "video_url": "https://youtu.be/xU47nhruN-Q",
+      "genres": [
+        5,
+        7
+      ],
+      "created_at": "2025-01-20T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 21,
+    "fields": {
+      "title": "Наруто",
+      "content_type": "series",
+      "mood": "epic",
+      "description": "История юного ниндзя Наруто Узумаки, мечтающего стать Хокаге — сильнейшим ниндзя своей деревни.",
+      "release_year": 2002,
+      "rating": 8.4,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/QczGoCmX-pI",
+      "video_url": "https://youtu.be/QczGoCmX-pI",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-02-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 22,
+    "fields": {
+      "title": "Ван-Пис",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "Манки Д. Луффи и его команда пиратов ищут легендарное сокровище Ван-Пис, чтобы стать королём пиратов.",
+      "release_year": 1999,
+      "rating": 8.7,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/S8_YwFLCh4U",
+      "video_url": "https://youtu.be/S8_YwFLCh4U",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-02-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 23,
+    "fields": {
+      "title": "Блич",
+      "content_type": "series",
+      "mood": "excited",
+      "description": "Подросток Ичиго Куросаки получает силы проводника душ и защищает людей от злых духов.",
+      "release_year": 2004,
+      "rating": 8.2,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/role4qDl4Hg",
+      "video_url": "https://youtu.be/role4qDl4Hg",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-02-03T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 24,
+    "fields": {
+      "title": "Тетрадь смерти",
+      "content_type": "series",
+      "mood": "think",
+      "description": "Гениальный школьник находит тетрадь, способную убивать людей, и решает создать идеальный мир.",
+      "release_year": 2006,
+      "rating": 9.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/NlJZ-YgAt-c",
+      "video_url": "https://youtu.be/NlJZ-YgAt-c",
+      "genres": [
+        5,
+        3
+      ],
+      "created_at": "2025-02-04T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 25,
+    "fields": {
+      "title": "Стальной алхимик",
+      "content_type": "series",
+      "mood": "epic",
+      "description": "Два брата-алхимика ищут философский камень, чтобы вернуть свои тела после неудачного эксперимента.",
+      "release_year": 2009,
+      "rating": 9.1,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/--IcmZkvL0Q",
+      "video_url": "https://youtu.be/--IcmZkvL0Q",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-02-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 26,
+    "fields": {
+      "title": "Магическая битва",
+      "content_type": "series",
+      "mood": "excited",
+      "description": "Юдзи Итадори вступает в школу магов, чтобы сразиться с проклятиями после того, как проглотил палец демона.",
+      "release_year": 2020,
+      "rating": 8.6,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/4A_X-Dvl0ws",
+      "video_url": "https://youtu.be/4A_X-Dvl0ws",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-02-06T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 27,
+    "fields": {
+      "title": "Клинок, рассекающий демонов",
+      "content_type": "series",
+      "mood": "excited",
+      "description": "Танджиро становится охотником на демонов, чтобы спасти сестру и отомстить за семью.",
+      "release_year": 2019,
+      "rating": 8.7,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/VQGCKyvzIM4",
+      "video_url": "https://youtu.be/VQGCKyvzIM4",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-02-07T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 28,
+    "fields": {
+      "title": "Моя геройская академия",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "В мире, где у людей есть суперспособности, мальчик без сил мечтает стать величайшим героем.",
+      "release_year": 2016,
+      "rating": 8.3,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/D5fYOnwYkj4",
+      "video_url": "https://youtu.be/D5fYOnwYkj4",
+      "genres": [
+        5,
+        6
+      ],
+      "created_at": "2025-02-08T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 29,
+    "fields": {
+      "title": "Берсерк",
+      "content_type": "series",
+      "mood": "scary",
+      "description": "Наёмник Гатс сражается с демонами в мрачном средневековом мире, полном жестокости и предательства.",
+      "release_year": 1997,
+      "rating": 8.8,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/iEHkUssQUKM",
+      "video_url": "https://youtu.be/iEHkUssQUKM",
+      "genres": [
+        5,
+        9
+      ],
+      "created_at": "2025-02-09T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 30,
+    "fields": {
+      "title": "Код Гиасс",
+      "content_type": "series",
+      "mood": "think",
+      "description": "Изгнанный принц получает силу абсолютного подчинения и начинает революцию против империи.",
+      "release_year": 2006,
+      "rating": 8.7,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/_R5xeC0iNd0",
+      "video_url": "https://youtu.be/_R5xeC0iNd0",
+      "genres": [
+        5,
+        4
+      ],
+      "created_at": "2025-02-10T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 31,
+    "fields": {
+      "title": "Психопаспорт",
+      "content_type": "series",
+      "mood": "think",
+      "description": "В будущем система определяет преступников до совершения преступления. Детектив ставит её под сомнение.",
+      "release_year": 2012,
+      "rating": 8.3,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/Um_acmkA7vw",
+      "video_url": "https://youtu.be/Um_acmkA7vw",
+      "genres": [
+        5,
+        3
+      ],
+      "created_at": "2025-02-11T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 32,
+    "fields": {
+      "title": "Ковбой Бибоп",
+      "content_type": "series",
+      "mood": "relax",
+      "description": "Команда охотников за головами путешествует по космосу в поисках преступников и собственного прошлого.",
+      "release_year": 1998,
+      "rating": 8.9,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/A0G2eM9Jj3Q",
+      "video_url": "https://youtu.be/A0G2eM9Jj3Q",
+      "genres": [
+        5,
+        4
+      ],
+      "created_at": "2025-02-12T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 33,
+    "fields": {
+      "title": "Самурай Чамплу",
+      "content_type": "series",
+      "mood": "relax",
+      "description": "Двое воинов и девушка путешествуют по Японии эпохи Эдо в поисках самурая, пахнущего подсолнухами.",
+      "release_year": 2004,
+      "rating": 8.5,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/UMQjxZ7eA8w",
+      "video_url": "https://youtu.be/UMQjxZ7eA8w",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-02-13T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 34,
+    "fields": {
+      "title": "Ванпанчмен",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "Сайтама — герой, способный победить любого врага одним ударом, скучает от отсутствия достойных соперников.",
+      "release_year": 2015,
+      "rating": 8.7,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/Poh-Sz8tYtw",
+      "video_url": "https://youtu.be/Poh-Sz8tYtw",
+      "genres": [
+        5,
+        2
+      ],
+      "created_at": "2025-02-14T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 35,
+    "fields": {
+      "title": "Стейнс Гейт",
+      "content_type": "series",
+      "mood": "think",
+      "description": "Группа друзей случайно изобретает машину времени и сталкивается с опасными последствиями.",
+      "release_year": 2011,
+      "rating": 9.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/27OZc-ku6is",
+      "video_url": "https://youtu.be/27OZc-ku6is",
+      "genres": [
+        5,
+        4
+      ],
+      "created_at": "2025-02-15T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 36,
+    "fields": {
+      "title": "Хвост Феи",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "Волшебница Люси вступает в гильдию магов Хвост Феи и заводит новых друзей в мире магии.",
+      "release_year": 2009,
+      "rating": 8.0,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/3eDp4up_F1g",
+      "video_url": "https://youtu.be/3eDp4up_F1g",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-02-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 37,
+    "fields": {
+      "title": "Реинкарнация безработного",
+      "content_type": "series",
+      "mood": "epic",
+      "description": "Погибший мужчина перерождается в магическом мире и решает прожить новую жизнь без сожалений.",
+      "release_year": 2021,
+      "rating": 8.4,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/26Ku0_Aa1xc",
+      "video_url": "https://youtu.be/26Ku0_Aa1xc",
+      "genres": [
+        5,
+        10
+      ],
+      "created_at": "2025-02-17T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 38,
+    "fields": {
+      "title": "Виолет Эвергарден",
+      "content_type": "series",
+      "mood": "sad",
+      "description": "Бывшая девочка-солдат учится понимать человеческие чувства, работая писцом писем.",
+      "release_year": 2018,
+      "rating": 8.6,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/g4Fa6jKpcWo",
+      "video_url": "https://youtu.be/g4Fa6jKpcWo",
+      "genres": [
+        5,
+        1
+      ],
+      "created_at": "2025-02-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 39,
+    "fields": {
+      "title": "Доктор Стоун",
+      "content_type": "series",
+      "mood": "think",
+      "description": "После того как всё человечество окаменело, гениальный подросток возрождает цивилизацию с помощью науки.",
+      "release_year": 2019,
+      "rating": 8.3,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/Tk1u0yQ5K1U",
+      "video_url": "https://youtu.be/Tk1u0yQ5K1U",
+      "genres": [
+        5,
+        4
+      ],
+      "created_at": "2025-02-19T00:00:00Z"
+    }
+  },
+  {
+    "model": "cinema.movie",
+    "pk": 40,
+    "fields": {
+      "title": "Магия и мускулы (Маширо)",
+      "content_type": "series",
+      "mood": "happy",
+      "description": "В мире магов мальчик без способностей полагается только на свою физическую силу, чтобы стать героем.",
+      "release_year": 2023,
+      "rating": 8.1,
+      "poster_url": "",
+      "trailer_url": "https://youtu.be/0RUOFq5C2EU",
+      "video_url": "https://youtu.be/0RUOFq5C2EU",
+      "genres": [
+        5,
+        2
+      ],
+      "created_at": "2025-02-20T00:00:00Z"
+    }
+  }
+]

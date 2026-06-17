@@ -1,0 +1,14 @@
+{% extends 'cinema/base.html' %}
+{% block title %}Написать {{ other.username }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+  <div class="card p-4">
+    <h4 class="section-title"><i class="bi bi-envelope"></i> Написать {{ other.username }}</h4>
+    <form method="post">{% csrf_token %}
+      {{ form.text }}
+      <button type="submit" class="btn btn-primary mt-2 w-100"><i class="bi bi-send"></i> Отправить</button>
+    </form>
+    <a href="{% url 'inbox' %}" class="btn btn-outline-secondary mt-2 w-100">Отмена</a>
+  </div>
+</div></div>
+{% endblock %}

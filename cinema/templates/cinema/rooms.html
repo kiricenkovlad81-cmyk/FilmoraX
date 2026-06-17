@@ -1,0 +1,70 @@
+{% extends 'cinema/base.html' %}
+{% load cinema_extras %}
+{% block title %}Смотреть вместе — FilmoraX{% endblock %}
+{% block content %}
+<h2 class="section-title reveal"><i class="bi bi-people-fill"></i> Смотреть вместе</h2>
+<p class="text-muted reveal" style="--reveal-d:1;">Создай комнату, отправь друзьям код или ссылку — и смотрите один фильм синхронно (пауза и перемотка видны всем), общаясь в чате. Можно втроём и больше.</p>
+
+<div class="row g-4">
+  <div class="col-md-6 reveal" style="--reveal-d:2;">
+    <div class="card p-4 h-100">
+      <h5><i class="bi bi-plus-circle text-danger"></i> Создать комнату</h5>
+      {% if watchable %}
+      <form method="post" action="{% url 'room_create' %}" class="mt-2">
+        {% csrf_token %}
+        <label class="form-label small">Что смотрим</label>
+        <select name="movie" class="form-select mb-2" required>
+          {% for m in watchable %}
+          <option value="{{ m.pk }}">{{ m.title }}{% if m.release_year %} ({{ m.release_year }}){% endif %} — {{ m.get_content_type_display }}</option>
+          {% endfor %}
+        </select>
+        <label class="form-label small">Название комнаты (необязательно)</label>
+        <input type="text" name="name" class="form-control mb-3" placeholder="Например: Вечер пятницы 🍿">
+        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-play-circle"></i> Создать и войти</button>
+      </form>
+      {% else %}
+      <p class="text-muted mt-2 mb-0">Пока нет фильмов с видео. Сначала <a href="{% url 'movie_add' %}" class="text-danger">загрузите фильм</a> с видеофайлом или ссылкой на YouTube.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-6 reveal" style="--reveal-d:3;">
+    <div class="card p-4 h-100">
+      <h5><i class="bi bi-box-arrow-in-right text-danger"></i> Войти по коду</h5>
+      <form method="post" action="{% url 'room_join' %}" class="mt-2">
+        {% csrf_token %}
+        <label class="form-label small">Код комнаты от друга</label>
+        <input type="text" name="code" class="form-control form-control-lg text-center mb-3" maxlength="12"
+               placeholder="ABC123" style="letter-spacing:4px;text-transform:uppercase;" required>
+        <button type="submit" class="btn btn-outline-light w-100"><i class="bi bi-door-open"></i> Присоединиться</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<h4 class="section-title mt-5 reveal"><i class="bi bi-broadcast"></i> Открытые комнаты</h4>
+{% if rooms %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+  {% for r in rooms %}
+  <div class="col reveal" style="--reveal-d:{{ forloop.counter0|mod:3 }};">
+    <div class="card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h6 class="fw-bold mb-1">{{ r.name }}</h6>
+          <p class="small text-muted mb-1"><i class="bi bi-film"></i> {{ r.movie.title }}</p>
+        </div>
+        <span class="badge bg-dark border border-danger">{{ r.code }}</span>
+      </div>
+      <p class="small mb-2">
+        <i class="bi bi-person-circle"></i> {{ r.host.username }}
+        · <span class="text-success"><i class="bi bi-people-fill"></i> {{ r.active_members|length }} смотрят</span>
+      </p>
+      <a href="{% url 'room_detail' r.code %}" class="btn btn-sm btn-primary mt-auto"><i class="bi bi-play-fill"></i> Присоединиться</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">Открытых комнат пока нет — создайте первую!</p>
+{% endif %}
+{% endblock %}

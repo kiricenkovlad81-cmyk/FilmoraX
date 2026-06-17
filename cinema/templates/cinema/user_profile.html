@@ -1,0 +1,30 @@
+{% extends 'cinema/base.html' %}
+{% block title %}{{ other.username }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-4 text-center mb-4">
+      <i class="bi bi-person-circle" style="font-size:5rem;color:#e50914;"></i>
+      <h4 class="mt-2 fw-bold">{{ other.username }}</h4>
+      <p class="text-muted small">На сайте с {{ other.date_joined|date:"d.m.Y" }}</p>
+      <p><strong class="text-danger">{{ user_reviews.count }}</strong> отзывов</p>
+      {% if request.user.is_authenticated and request.user != other %}
+      <a href="{% url 'send_message' other.pk %}" class="btn btn-primary btn-sm">
+        <i class="bi bi-chat-dots"></i> Написать сообщение
+      </a>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h4 class="section-title"><i class="bi bi-chat-left-text"></i> Отзывы {{ other.username }}</h4>
+    {% for review in user_reviews %}
+    <div class="review-card mb-2">
+      <div class="d-flex justify-content-between">
+        <a href="{% url 'movie_detail' review.movie.pk %}" class="text-white fw-bold text-decoration-none">{{ review.movie.title }}</a>
+        <span class="rating-badge"><i class="bi bi-star-fill"></i> {{ review.rating }}/10</span>
+      </div>
+      <p class="mb-0 small text-muted mt-1">{{ review.text|truncatechars:120 }}</p>
+    </div>
+    {% empty %}<p class="text-muted">Нет отзывов.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

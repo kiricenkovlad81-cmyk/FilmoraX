@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FilmoraX{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body{
+      color:#e0e0e0;font-family:'Segoe UI',sans-serif;
+      background:#05050f;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(60,20,90,.45), transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(20,40,100,.40), transparent 55%),
+        radial-gradient(ellipse at 50% 90%, rgba(120,20,40,.30), transparent 60%),
+        linear-gradient(180deg,#05050f 0%,#0a0a1e 50%,#05050f 100%);
+      background-attachment:fixed;
+      position:relative;
+      min-height:100vh;
+    }
+    /* Звёзды */
+    #stars,#stars2,#stars3{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
+    #stars{background:transparent;}
+    .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle linear infinite;}
+    @keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+    @keyframes drift{from{transform:translateY(0);}to{transform:translateY(-100px);}}
+    .navbar{background:linear-gradient(90deg,rgba(26,26,46,.95),rgba(22,33,62,.95));backdrop-filter:blur(6px);border-bottom:2px solid #e50914;}
+    .navbar-brand{color:#e50914!important;font-weight:800;font-size:1.4rem;}
+    .nav-link{color:#ccc!important;transition:color .2s;}
+    .nav-link:hover{color:#e50914!important;}
+    .card{background:rgba(26,26,46,.85);backdrop-filter:blur(4px);border:1px solid #2a2a4e;border-radius:10px;transition:transform .2s,box-shadow .2s;}
+    .card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(229,9,20,.3);}
+    .card-img-top{height:260px;object-fit:cover;border-radius:10px 10px 0 0;}
+    .badge-genre{background:#e50914;color:#fff;padding:3px 8px;border-radius:12px;font-size:.75rem;margin:2px;display:inline-block;}
+    .rating-badge{background:#f5c518;color:#000;font-weight:700;padding:3px 8px;border-radius:6px;font-size:.9rem;}
+    .btn-primary{background:#e50914;border-color:#e50914;}
+    .btn-primary:hover{background:#c40812;border-color:#c40812;}
+    .section-title{color:#e50914;border-bottom:2px solid #e50914;padding-bottom:8px;margin-bottom:20px;}
+    .footer{background:#1a1a2e;border-top:2px solid #e50914;color:#888;padding:20px 0;margin-top:60px;}
+    .review-card{background:#16213e;border-left:4px solid #e50914;border-radius:6px;padding:15px;margin-bottom:12px;}
+    .comment-card{background:#12122a;border-left:3px solid #444;border-radius:6px;padding:12px;margin-bottom:8px;}
+    .reply-card{background:#1a1a35;border-left:3px solid #666;border-radius:6px;padding:10px;margin:6px 0 0 20px;}
+    .no-poster{background:#2a2a4e;height:260px;display:flex;align-items:center;justify-content:center;color:#555;font-size:3rem;border-radius:10px 10px 0 0;}
+    /* Красивый постер-заглушка с названием */
+    .gen-poster{height:260px;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px;position:relative;overflow:hidden;}
+    .gen-poster::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.15),transparent 50%);}
+    .gen-poster .gp-icon{font-size:2.2rem;opacity:.5;margin-bottom:8px;color:#fff;}
+    .gen-poster .gp-title{font-weight:800;font-size:1.05rem;color:#fff;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.5);z-index:1;}
+    .gen-poster .gp-year{color:rgba(255,255,255,.8);font-size:.85rem;margin-top:6px;z-index:1;}
+    .gp-c1{background:linear-gradient(135deg,#667eea,#764ba2);}
+    .gp-c2{background:linear-gradient(135deg,#f093fb,#f5576c);}
+    .gp-c3{background:linear-gradient(135deg,#4facfe,#00f2fe);}
+    .gp-c4{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+    .gp-c5{background:linear-gradient(135deg,#fa709a,#fee140);}
+    .gp-c6{background:linear-gradient(135deg,#30cfd0,#330867);}
+    .gp-c7{background:linear-gradient(135deg,#a8edea,#5b6ee1);}
+    .gp-c8{background:linear-gradient(135deg,#ff9a9e,#c33764);}
+    .msg-bubble-me{background:#e50914;color:#fff;border-radius:12px 12px 0 12px;padding:8px 14px;margin:4px 0;max-width:75%;margin-left:auto;}
+    .msg-bubble-other{background:#2a2a4e;border-radius:12px 12px 12px 0;padding:8px 14px;margin:4px 0;max-width:75%;}
+    .person-photo{width:100%;height:220px;object-fit:cover;border-radius:10px;}
+    .unread-dot{width:10px;height:10px;background:#e50914;border-radius:50%;display:inline-block;}
+    /* ── Плавные появления при прокрутке (как в видео) ── */
+    html{scroll-behavior:smooth;}
+    .container.mt-4{animation:pageIn .55s ease both;}
+    @keyframes pageIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+    .reveal{
+      opacity:0;transform:translateY(30px) scale(.985);
+      transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1);
+      transition-delay:calc(var(--reveal-d,0) * 70ms);
+      will-change:opacity,transform;
+    }
+    .reveal.in-view{opacity:1;transform:none;}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      .container.mt-4{animation:none;}
+      .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+    }
+  </style>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div id="stars"></div>
+<div id="stars2"></div>
+<div id="stars3"></div>
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'index' %}"><i class="bi bi-film"></i> FilmoraX</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}"><i class="bi bi-house"></i> Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'ai_picker' %}"><i class="bi bi-robot"></i> ИИ-подбор</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'favorites' %}"><i class="bi bi-heart"></i> Избранное</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'recommendations' %}"><i class="bi bi-stars"></i> Рекомендации</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'person_list' %}"><i class="bi bi-people"></i> Актёры</a></li>
+        {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'rooms' %}"><i class="bi bi-people-fill"></i> Смотреть вместе</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'movie_add' %}"><i class="bi bi-cloud-arrow-up"></i> Загрузить</a></li>
+        {% endif %}
+      </ul>
+      <form class="d-flex me-3" method="get" action="{% url 'index' %}">
+        <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Поиск..." value="{{ request.GET.q }}">
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'inbox' %}">
+            <i class="bi bi-chat-dots"></i> Сообщения
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person-circle"></i> {{ user.username }}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Выйти</a></li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Войти</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'register' %}"><i class="bi bi-person-plus"></i> Регистрация</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-4">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+    {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</div>
+<footer class="footer text-center">
+  <div class="container">
+    <p class="mb-0"><i class="bi bi-camera-reels-fill text-danger"></i> FilmoraX &copy; 2026</p>
+  </div>
+</footer>
+<script>
+// Генерация звёзд
+(function(){
+  function makeStars(containerId, count, sizeMax, dur){
+    var c = document.getElementById(containerId);
+    if(!c) return;
+    for(var i=0;i<count;i++){
+      var s = document.createElement('div');
+      s.className = 'star';
+      var size = Math.random()*sizeMax + 0.5;
+      s.style.width = size+'px';
+      s.style.height = size+'px';
+      s.style.left = Math.random()*100+'%';
+      s.style.top = Math.random()*100+'%';
+      s.style.animationDuration = (Math.random()*dur+dur)+'s';
+      s.style.animationDelay = (Math.random()*dur)+'s';
+      c.appendChild(s);
+    }
+  }
+  makeStars('stars', 120, 1.5, 3);
+  makeStars('stars2', 60, 2.5, 4);
+  makeStars('stars3', 30, 3, 5);
+})();
+// Появление блоков при прокрутке
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in-view'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
